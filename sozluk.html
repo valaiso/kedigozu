@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sözlük · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css?v=c67d046570">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+    <a href="hesap.html" class="menu">Hesap</a>
+    <a href="index.html" class="menu">Panel</a>
+    <a href="bildirim.html" class="menu">Bildirim</a>
+    <a href="takvim.html" class="menu">Takvim</a>
+    <a href="gostergeler.html" class="menu">Göstergeler</a>
+    <a href="sirala.html" class="menu">Sıralama</a>
+    <a href="dogruluk.html" class="menu">Veri sağlığı</a>
+    <a href="sozluk.html" class="menu secili" aria-current="page">Sözlük</a>
+    <span class="bosluk"></span>
+  </header>
+
+  <main class="renkli-tema sozluk">
+    <section>
+      <div class="bolum-baslik">
+        <h2>Sözlük: sitedeki terimler ne demek?</h2>
+        <input id="sozluk-ara" type="search" placeholder="Terim ara (ör. t değeri, stopaj)" aria-label="Sözlükte ara">
+      </div>
+      <p class="sozluk-giris">Sitede aynı kavram her yerde aynı adla geçer. Bir sayının ne olduğunu bilmiyorsan buraya bak.
+        Bu sayfa yalnız tanım verir; hiçbir yazı yatırım tavsiyesi değildir, son karar senindir.</p>
+      <nav class="sozluk-icindekiler" aria-label="Bölümler">
+        <a href="#kararlar">Kararlar ve sinyaller</a><a href="#olcum">Ölçüm ve kanıt</a><a href="#hesap">Hesap ve kıyas</a>
+        <a href="#faiz">Faiz</a><a href="#deger">Değerleme</a><a href="#site">Sitenin geri kalanı</a>
+      </nav>
+      <p id="sozluk-sonuc" class="not" hidden></p>
+    </section>
+
+    <section id="kararlar">
+      <h2>Kararlar ve sinyaller</h2>
+      <dl class="sozluk-liste">
+        <dt id="karar-puani">Karar puanı (Kedi Gözü puanı)</dt>
+        <dd>Sanal hesabın alım-satım kararını veren tek puan, −100 … +100. Beş bileşenin sabit ağırlıklı ortalaması: teknik
+          (o hissede geçmişte en isabetli 5 göstergenin oyu) %35, XU100 sıralaması %17, bilanço sürprizi %17, kurum hedef
+          revizyonları %17, haber puanı %13. Bilgisi olmayan bileşen dışarıda kalır, kalanlar 100'e oranlanır. Hesap,
+          günlük ve 4 saatlik puanın ikisi de AL'da ve ortalamaları +50'nin üstündeyken alır; biri SAT'a (−10'un altı) dönünce
+          satar. Panel'de "Karar puanı" sütunu, hisse sayfasında başlığın altındaki satır.</dd>
+
+        <dt id="tradingview">TradingView sinyali (Teknik Derecelendirme)</dt>
+        <dd>TradingView'ın 15 hareketli ortalama ve 11 osilatörden oluşan standart derecelendirmesi, 4 saatlik ve günlük.
+          Takip listesi bu sinyale (4 saatlik) göre sıralıdır. Hesabın kararını vermez; yalnız BIST 100'ünkü piyasa
+          filtresidir.</dd>
+
+        <dt id="esikler">AL, GÜÇLÜ AL, TUT, SAT, GÜÇLÜ SAT</dt>
+        <dd>Bütün puanlarda aynı eşikler (TradingView'ınkiler): +10'un üstü AL, +50'nin üstü GÜÇLÜ AL, −10 ile +10 arası TUT,
+          −10'un altı SAT, −50'nin altı GÜÇLÜ SAT. Puan −1 … +1 olarak saklanır, ekranda 100 ile çarpılır.</dd>
+
+        <dt id="uyarlanmis">Uyarlanmış sinyal</dt>
+        <dd>TradingView puanına hacim (OBV, MFI, CMF) ve BIST 100'e göre güç eklenmiş Kedi Gözü sinyali. "*" işaretli olanın
+          güveni düşüktür (4 saatlik sinyal günlük trende ters ya da BIST 100 SAT'tayken AL). Bilgi içindir, hesabın kararını
+          vermez.</dd>
+
+        <dt id="konsey">Gösterge konseyi ve gösterge oyu</dt>
+        <dd>70 göstergenin her birinin o bardaki oyu (AL +1, TUT 0, SAT −1). Panel'deki "Gösterge oyu" kaçının AL, kaçının SAT
+          dediğini gösterir (ör. "4s 52/16"). Karar puanının teknik bileşeni bu 70 gösterge arasından her ay geçmişte o hissede
+          en isabetli 5 tanesini seçer.</dd>
+
+        <dt id="piyasa-filtresi">Piyasa filtresi</dt>
+        <dd>BIST 100'ün bir önceki günkü TradingView günlük sinyali SAT ya da GÜÇLÜ SAT ise hesap yeni hisse almaz. Satışı
+          etkilemez.</dd>
+
+        <dt id="kg-oklari">KG okları</dt>
+        <dd>Hisse grafiğinde karar puanının AL ya da SAT'a döndüğü barlar ("KG" yazılı ok). Yazısız küçük oklar TradingView
+          sinyalinin dönüşleridir.</dd>
+      </dl>
+    </section>
+
+    <section id="olcum">
+      <h2>Ölçüm ve kanıt</h2>
+      <dl class="sozluk-liste">
+        <dt id="durustluk">Dürüstlük</dt>
+        <dd>Bir sinyalin o hissenin bütün geçmişinde ne yaptığının karnesi, 0–100. 50 yazı-turadan farksız demektir. Doğru yön
+          (AL'dan sonra fiyat yükseldi mi) ve doğru zaman (AL dipte mi geldi) rastgele tahminle kıyaslanır; az sinyalle iyi
+          görünen sonuç yüksek puan alamaz. "Sinyale uysaydın" hesabı sanal hesapla aynı varsayımı kullanır: komisyon hesaptaki
+          gibi, AL dışındayken para ZBJ fonunda stopaj sonrası büyür.</dd>
+
+        <dt id="isabet">İsabet</dt>
+        <dd>Söylenen yönün tutma oranı (ör. AL'dan 5 gün sonra fiyat daha yüksek mi); Göstergeler sayfasında ve konseyde "Doğruluk" adıyla geçer. Tek başına bir şey söylemez; taban ile
+          kıyaslanır.</dd>
+
+        <dt id="taban">Taban (rastgele tahmin)</dt>
+        <dd>Aynı sıklıkla rastgele AL ya da SAT deseydin tutturacağın oran. Yükselen piyasada her AL'ın tutma olasılığı zaten
+          yüksektir; isabetin tabanı geçmesi gerekir. Haber puanı ve dürüstlük kartında isabetin yanında yazar.</dd>
+
+        <dt id="uyum">Uyum (IC, bilgi katsayısı)</dt>
+        <dd>Puanın sonraki getiriyle sıra ilişkisi (Spearman), −1 … +1. Hisse seçiminde 0,05 bile işe yarar sayılır; sıfır
+          ilişki yok demektir.</dd>
+
+        <dt id="t-degeri">t değeri</dt>
+        <dd>Ortalama farkın standart hatasına oranı: farkın şanstan ayırt edilip edilemediği. Çok gözlemde |t| 2'yi geçmeden fark
+          anlamlı sayılmaz; yalnız 3 yıllık veride eşik 4,3'tür. Hesap sayfasındaki sınama tablosu bunu kullanır.</dd>
+
+        <dt id="guven-araligi">Güven aralığı</dt>
+        <dd>Gerçek değerin %95 olasılıkla bulunduğu aralık. Kısa kayıtta çok geniştir: aralık eksiden artıya uzanıyorsa
+          fark iki yönde de olabilir.</dd>
+
+        <dt id="sinama">Sınama ve liste yanlılığı</dt>
+        <dd>Kuralın geçmiş veriyle denenmesi. Takip listesi bugün seçildiği için geçmişin kazananlarını bilir; bütün sınama
+          sonuçları olduğundan iyi görünür. Ayrıca 100'ü aşkın kural ve çeşit denendi: çok deneme yapılınca en iyi görünen sonuç
+          şansla da çıkabilir. Asıl sınav canlı kayıttır.</dd>
+
+        <dt id="canli-kayit">Canlı kayıt</dt>
+        <dd>Hesabın 31 Ekim 2026'dan beri gerçek zamanlı kaydı. Hesap sayfasındaki aylık tablo her ayı gölge hesaplarla ve
+          ZBJ fonuyla karşılaştırır.</dd>
+
+        <dt id="kanit">Kanıt</dt>
+        <dd>Sitede "kanıt var" ancak fark şanstan ayrılabiliyorsa (z ya da t yeterince büyük, ölçüm sayısı yeterli) denir. Az
+          ölçümde iyi görünen sonuç "kanıt yok" sayılır.</dd>
+      </dl>
+    </section>
+
+    <section id="hesap">
+      <h2>Hesap ve kıyas</h2>
+      <dl class="sozluk-liste">
+        <dt id="sanal-hesap">Sanal hesap</dt>
+        <dd>31 Ekim 2026'da 100.000 TL ile açılan, karar puanıyla kendi kendine işlem yapan simülasyon. Gerçek emir vermez.
+          En çok 5 hisse, her biri hesabın %20'si; %5 zarar kes; boş para ZBJ fonunda.</dd>
+
+        <dt id="golge-hesaplar">Gölge hesaplar (G1, G2, G3)</dt>
+        <dd>Ana hesabın kurallarını tek bir farkla çalıştıran yan hesaplar: G1 yönetici alımlarını da alır, G2 değer/kârlılık
+          süzgeci kullanır, G3 takip listendeki bütün BIST 100 hisselerini süzgeçsiz alır.</dd>
+
+        <dt id="zbj">ZBJ fonu (nakit)</dt>
+        <dd>Ziraat Portföy Başak Para Piyasası Fonu. Hesabın hisse dışındaki parası bu fonla büyür; "hiç hisse almasaydın"
+          kıyası da budur.</dd>
+
+        <dt id="stopaj">Stopaj</dt>
+        <dd>Fon kazancından kaynakta kesilen vergi. Bireysel yatırımcıda para piyasası fonu için Temmuz 2025'ten beri %17,5
+          (Eylül 2026'daki %10 yalnız kurumlar için). Hesap ve kıyaslar stopaj sonrası net getiriyi kullanır.</dd>
+
+        <dt id="getiri-endeksi">Getiri endeksi</dt>
+        <dd>Temettüleri yeniden yatırılmış saymış endeks: BIST 100 Getiri (XU100_CFNNTLTL) ve BIST 30 Getiri (XU030_CFNNTLTL).
+          Hesap temettü aldığı için kıyas da temettü dahildir; fiyat endeksiyle kıyaslamak hesabı olduğundan iyi gösterirdi.</dd>
+
+        <dt id="reel-nakit">Nakdin reel getirisi (vergi sonrası)</dt>
+        <dd>Fonda bir yıl beklemenin stopaj ve enflasyon sonrası getirisi: fonun son 30 günlük hızıyla yıllık net getirisi,
+          12 aylık enflasyon beklentisiyle düzeltilir. Hisse–fon kararının asıl karşılaştırması budur.</dd>
+
+        <dt id="kur-kurali">Kur kuralı ve altın kolu</dt>
+        <dd>Kur kuralı: geçen ay dolar fondan fazla kazandırdıysa hesabın nakdi o ay dolarda bekler. Altın kolu: hesabın bir
+          payı ayrı bir kuralla altın sertifikasında tutulur. İkisi de Hesap sayfasındaki Kurallar bölümünde.</dd>
+      </dl>
+    </section>
+
+    <section id="faiz">
+      <h2>Faiz: üç ayrı reel faiz</h2>
+      <p class="sozluk-giris">Sitede üç reel faiz var ve farklı şeyleri ölçer; birbirinin yerine kullanılmaz.</p>
+      <dl class="sozluk-liste">
+        <dt id="fonlama-reel">Fonlama reel faizi</dt>
+        <dd>Panel'de, Piyasa rüzgârı kartında: TCMB'nin bankalara fiilen verdiği fonlamanın ortalama faizi − 12 aylık
+          enflasyon beklentisi. Para politikasının bugünkü sıkılığını gösterir.</dd>
+
+        <dt id="politika-reel">Politika reel faizi</dt>
+        <dd>Hesap'ta, reel faiz rejimi kuralında: politika faizi − TCMB anketinin 12 aylık enflasyon beklentisi (en az 30 gün
+          önce yayımlanmış). Artıysa hesap bugünkü kurallarla, sıfır ya da eksiyse faktör portföyüyle çalışır.</dd>
+
+        <dt id="uzun-vade-reel">Uzun vade reel faizi (reel risksiz)</dt>
+        <dd>Değerleme'de: 10 yıllık tahvil faizi − 24 aylık enflasyon beklentisi. Şirket değerlemesinde iskonto oranının
+          temelidir.</dd>
+
+        <dt id="faiz-ruzgari">Faiz Rüzgârı</dt>
+        <dd>Panel'deki faiz, kur ve beklenti kurallarından çıkan piyasa ortamı puanı. Hesabın kararına girmez; değerlemedeki
+          "makro etki" hesabında kullanılır.</dd>
+      </dl>
+    </section>
+
+    <section id="deger">
+      <h2>Değerleme</h2>
+      <dl class="sozluk-liste">
+        <dt id="gercek-deger">Gerçek değer</dt>
+        <dd>Birkaç değerleme modelinin (sektör çarpanları, şirketin kendi geçmişi, indirgenmiş nakit akımı, banka ve sigortada
+          gerekçeli PD/DD ve artık getiri, holding ve GYO'da net aktif değer) ağırlıklı birleşimi; bugünün TL'siyle. Aralık,
+          modellerin dağılımıdır. Kurum hedefleri gerçek değere katılmaz.</dd>
+
+        <dt id="fiyat-skoru">Fiyat skoru</dt>
+        <dd>0 ucuz … 100 aşırı pahalı. Beş bileşen: kendi geçmişine göre, sektör eşlerine göre, kaliteye (özsermaye
+          kârlılığına) göre, gerçek değere göre ve analist hedefine göre. Analist hedefi fiyat skorunda bir kez sayılır;
+          gerçek değere katılmaz. Fiyat skoru hesabın kararına girmez. Hedeflerdeki değişim (hedef revizyonu) ise ayrıca
+          <a href="#karar-puani">karar puanında</a> %17 ağırlıkla var. Ağırlıklar 0,25 / 0,25 / 0,20 / 0,15 / 0,15; kalite
+          ağırlığı regresyon zayıfsa azaltılır, eksik bileşen dışarıda kalır ve kalanlar 100'e oranlanır.</dd>
+
+        <dt id="on-iki-ay">Gerekli getiriyle 12 ay sonraki değer</dt>
+        <dd>Tahmin değildir: gerçek değer, hissedarın istediği getiri (nominal özsermaye maliyeti) kadar büyür, beklenen temettü
+          düşülür. Kurum hedefleri de 12 ay sonrası için olduğundan onlarla kıyaslanacak sayı budur.</dd>
+
+        <dt id="kurum-medyan">Kurum isabetine göre ağırlıklı medyan</dt>
+        <dd>Kurumların son 6 aydaki hedeflerinin medyanı; geçmişte hedefi daha çok tutan kurum daha ağır sayılır. Kedi Gözü'nün
+          kullandığı analist sayısı budur. Listedeki hedeflerin düz medyanından farklı olabilir.</dd>
+
+        <dt id="hedeffiyat">Hedeffiyat konsensüsü</dt>
+        <dd>hedeffiyat.com.tr'nin kendi özet medyanı. Eski hedefler de içinde olabilir; hiçbir puana girmez, yalnız
+          karşılaştırma için gösterilir.</dd>
+
+        <dt id="nad">NAD (net aktif değer)</dt>
+        <dd>Holdingde borsadaki iştiraklerin piyasa değerinden holdinge düşen pay, iskontoyla. Dolaylı paylar tanımlı değilse
+          eksik kalır; o zaman gösterilmez ve gerçek değere katılmaz.</dd>
+
+        <dt id="peg">PEG</dt>
+        <dd>Enflasyona göre düzeltilmiş F/K bölü reel kâr büyümesi (%). Büyüme eksi ya da %100'ün üstündeyse (çoğu kez düşük
+          tabandan sıçrama) anlamsız olduğu için gösterilmez.</dd>
+      </dl>
+    </section>
+
+    <section id="site">
+      <h2>Sitenin geri kalanı</h2>
+      <dl class="sozluk-liste">
+        <dt id="veri-sagligi">Veri sağlığı</dt>
+        <dd>Sistemin doğru çalışıp çalışmadığını gösteren sayfa: fiyatların güncelliği, eksik veri, dil modeli (Gemini)
+          kotası. Eski adı "Doğruluk".</dd>
+
+        <dt id="haber-puani">Haber puanı</dt>
+        <dd>KAP bildirimleri ve haberlerden hisseye özel puan, 0–100 (50 nötr), zamanla söner. "*" işaretli puan geçicidir: dil
+          modeli değerlendirmesi bekleniyor. Aynı şirketin aynı türden olayı 72 saat içinde birden çok haberde geçerse tek olay
+          sayılır.</dd>
+
+        <dt id="destek-direnc">Destek ve direnç (D1, R1)</dt>
+        <dd>Fiyatın altındaki ve üstündeki, geçmişte fiyatın çok döndüğü seviyeler. D1 ve R1 en yakın olanlardır; güç puanı
+          (0–100) dokunuş sayısı, yakınlık, tepki büyüklüğü ve hacimden gelir.</dd>
+
+        <dt id="yazim">Sayı ve tarih yazımı</dt>
+        <dd>Yüzde işareti sayının önünde, eksi için "−": +%1,47, −%0,30. Gün "02.12.2026", saatli an "2 Ara 18:34" (Türkiye
+          saati). Fiyatlar yaklaşık 15 dakika gecikmelidir.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.</footer>
+
+  <script src="yayin-bilgi.js?v=c67d046570"></script>
+  <script src="yayin.js?v=c67d046570"></script>
+  <script src="ortak.js?v=c67d046570"></script>
+  <script>
+    // Sözlükte arama: yazılan sözcüğü içermeyen terimler gizlenir (büyük-küçük harf ve Türkçe harfler gözetilmez).
+    (() => {
+      const kutu = document.getElementById("sozluk-ara");
+      const sonuc = document.getElementById("sozluk-sonuc");
+      const sade = (m) => m.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+      const terimler = [...document.querySelectorAll(".sozluk-liste dt")].map((dt) => ({ dt, dd: dt.nextElementSibling }));
+      kutu.addEventListener("input", () => {
+        const q = sade(kutu.value.trim());
+        let say = 0;
+        for (const { dt, dd } of terimler) {
+          const uyar = !q || sade(dt.textContent + " " + dd.textContent).includes(q);
+          dt.hidden = dd.hidden = !uyar;
+          if (uyar) say += 1;
+        }
+        for (const s of document.querySelectorAll("main.sozluk > section[id]")) {
+          s.hidden = Boolean(q) && !s.querySelector("dt:not([hidden])");
+        }
+        sonuc.hidden = !q;
+        sonuc.textContent = q ? (say ? `${say} terim bulundu.` : "Bulunamadı. Başka bir sözcük dene.") : "";
+      });
+      if (location.hash) document.querySelector(location.hash)?.classList.add("vurgulu-terim");
+    })();
+  </script>
+</body>
+</html>
