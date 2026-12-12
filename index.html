@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Site Hesap sayfasından açılır (kullanıcının isteği, 16 Kasım 2026): kök adres (/ ya da telefonda /kedigozu/) Hesap'a
+    // gider; Panel'e menüdeki "index.html" bağlantısıyla gelinir.
+    if (location.pathname.endsWith("/")) location.replace("hesap.html" + location.search + location.hash);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css?v=8dd3b9e7e5">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+    <a href="hesap.html" class="menu">Hesap</a>
+    <a href="index.html" class="menu secili" aria-current="page">Panel</a>
+    <a href="bildirim.html" class="menu">Bildirim</a>
+    <a href="takvim.html" class="menu">Takvim</a>
+    <a href="gostergeler.html" class="menu">Göstergeler</a>
+    <a href="sirala.html" class="menu">Sıralama</a>
+    <a href="dogruluk.html" class="menu">Veri sağlığı</a>
+    <a href="sozluk.html" class="menu">Sözlük</a>
+    <span class="bosluk"></span>
+    <span id="zamanlayici" class="soluk kucuk"></span>
+    <button id="yenile" title="4 saatlik/günlük mumları ve sinyalleri şimdi güncelle">Fiyatları güncelle</button>
+  </header>
+
+  <main class="renkli-tema">
+    <section data-renk="camgobegi">
+      <h2>Piyasa</h2>
+      <div id="endeksler" class="kartlar"></div>
+    </section>
+
+    <!-- Takip listesi piyasa kartlarından hemen sonra: telefonda beşinci ekrandaydı; Faiz Rüzgârı gibi kanıtı
+         olmayan modüller altta (10 Aralık 2026 inceleme raporu, site madde 3 ve 5). -->
+    <section data-renk="vurgu">
+      <div class="bolum-baslik">
+        <h2>Takip listem <span id="takip-sayi" class="takip-sayi"></span></h2>
+        <form id="ekle-form" class="ekle" autocomplete="off">
+          <input id="ekle-kutu" list="evren-listesi" placeholder="XU100 hissesi ekle (ör. TUPRS)" maxlength="8">
+          <datalist id="evren-listesi"></datalist>
+          <button type="submit">Ekle</button>
+        </form>
+      </div>
+      <p id="ekle-mesaj" class="not"></p>
+      <div class="tablo-kutu">
+        <table>
+          <thead>
+            <tr>
+              <th>Hisse</th><th class="grup-sutun">Grup</th><th class="sag">Fiyat</th><th class="sag">Günlük</th>
+              <th class="karar-baslik" id="karar-baslik">Karar puanı</th>
+              <th title="TradingView Teknik Derecelendirme, 4 saatlik. Liste bu sinyale göre sıralı: GÜÇLÜ AL en üstte, GÜÇLÜ SAT en altta; eşitse günlük sinyale bakılır. Hesabın kararını vermez; yalnız BIST 100'ünki piyasa filtresidir.">TradingView 4s ▾</th>
+              <th title="TradingView Teknik Derecelendirme, günlük">TradingView günlük</th>
+              <th title="Kedi Gözü uyarlanmış sinyali (4 saatlik / günlük); * güven düşük. Hesabın kararını vermez.">Uyarlanmış</th>
+              <th title="Gösterge konseyi: 70 göstergeden kaçının AL / SAT dediği (4 saatlik ve günlük). Hesabın kararını vermez.">Gösterge oyu</th>
+              <th class="sag" title="Üst satır: fiyatın üstündeki en yakın direnç (R) ve şimdiki fiyata uzaklığı. Alt satır: fiyatın altındaki en yakın destek (D). Üstüne gelince 3'er seviye ve güç puanları">Direnç / Destek</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="liste"><tr><td colspan="11" class="soluk">Yükleniyor…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="takip-not" class="not" hidden></p>
+    </section>
+
+    <section data-renk="kehribar">
+      <h2>Piyasa rüzgârı</h2>
+      <div class="gundem">
+        <div class="kart" id="ruzgar-karti"><p class="soluk">Yükleniyor…</p></div>
+        <div class="kart" id="ekonomist-karti"></div>
+      </div>
+      <div id="kural-kitabi"></div>
+    </section>
+
+    <section data-renk="pembe">
+      <h2>Piyasa gündemi</h2>
+      <div class="gundem">
+        <div class="kart" id="piyasa-puani"><p class="soluk">Yükleniyor…</p></div>
+        <div class="kart" id="sektor-puanlari"></div>
+      </div>
+      <div class="kart olay-listesi" id="piyasa-olaylari"></div>
+      <div id="kurum-tahminleri"></div>
+    </section>
+
+    <section data-renk="turkuaz">
+      <details class="acilir-bolum" data-masaustu-acik>
+      <summary><h2>Sektör endeksleri</h2></summary>
+      <div class="tablo-kutu">
+        <table>
+          <thead>
+            <tr>
+              <th>Endeks</th><th class="sag">Değer</th><th class="sag">Günlük</th>
+              <th>4 saatlik</th><th>Günlük sinyal</th><th class="soluk">Son bar</th>
+            </tr>
+          </thead>
+          <tbody id="sektorler"><tr><td colspan="6" class="soluk">Yükleniyor…</td></tr></tbody>
+        </table>
+      </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    Sinyaller TradingView Teknik Derecelendirme yöntemiyle hesaplanır (15 hareketli ortalama + 11 osilatör).
+    Haber puanları KAP bildirimleri ve haberlerden kural tablosu ve Gemini ile üretilir; "*" işaretli puan geçicidir.
+    Fiyat verisi yaklaşık 15 dakika gecikmelidir. Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.
+  </footer>
+
+  <script src="yayin-bilgi.js?v=8dd3b9e7e5"></script>
+  <script src="yayin.js?v=8dd3b9e7e5"></script>
+  <script src="ortak.js?v=8dd3b9e7e5"></script>
+  <script src="gundem.js?v=8dd3b9e7e5"></script>
+  <script src="ruzgar.js?v=8dd3b9e7e5"></script>
+  <script src="ana.js?v=8dd3b9e7e5"></script>
+</body>
+</html>
