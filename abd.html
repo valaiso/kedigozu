@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABD · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stil.css?v=baacc8ed9e">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+    <a href="hesap.html" class="menu">Hesap</a>
+    <a href="index.html" class="menu">Panel</a>
+    <a href="bildirim.html" class="menu">Bildirim</a>
+    <a href="takvim.html" class="menu">Takvim</a>
+    <a href="gostergeler.html" class="menu">Göstergeler</a>
+    <a href="sirala.html" class="menu">Sıralama</a>
+    <a href="dogruluk.html" class="menu">Veri sağlığı</a>
+    <a href="sozluk.html" class="menu">Sözlük</a>
+    <a href="abd.html" class="menu secili" aria-current="page">ABD</a>
+    <span class="bosluk"></span>
+  </header>
+
+  <!-- ABD sekmesi (kullanıcının isteği, 16 Aralık 2026): konu etiketli ABD hisseleri (en çok 30) ve ABD ETF'leri (en çok 20,
+       önce Panel'deydi). Liste ayarlar.yaml'da (abd_hisseler, izleme_listesi), kullanıcıyla birlikte seçilir. Yalnız izleme:
+       Kedi Gözü ve gölge hesaplar (G1–G3) bu sekmedeki hiçbir şeyi alamaz. -->
+  <main class="renkli-tema abd">
+    <p class="abd-giris">Yalnız izleme: <b>Kedi Gözü ve gölge hesaplar (G1–G3) bu sekmedeki hiçbir hisseyi ya da ETF'i almaz.</b>
+      Fiyatlar dolar. Satıra tıklayınca grafik, ƒx Göstergeler, TradingView derecelendirmesi ve destek/direnç açılır.</p>
+
+    <section data-renk="camgobegi">
+      <div class="bolum-baslik">
+        <h2>ABD hisseleri <span id="hisse-sayi" class="takip-sayi"></span></h2>
+      </div>
+      <div id="konu-suzgec" class="konu-suzgec" role="toolbar" aria-label="Konuya göre süz" hidden></div>
+      <div class="tablo-kutu" id="hisse-kutu" hidden>
+        <table class="abd-tablo">
+          <thead>
+            <tr>
+              <th>Hisse</th><th>Konu</th><th class="sag">Fiyat</th><th class="sag">Günlük</th>
+              <th title="TradingView Teknik Derecelendirme, 4 saatlik">TradingView 4s</th>
+              <th title="TradingView Teknik Derecelendirme, günlük">TradingView günlük</th>
+              <th class="sag" title="Üst satır: fiyatın üstündeki en yakın direnç (R). Alt satır: fiyatın altındaki en yakın destek (D). Üstüne gelince 3'er seviye">Direnç / Destek</th>
+              <th class="soluk">Son bar</th>
+            </tr>
+          </thead>
+          <tbody id="hisse-liste"></tbody>
+        </table>
+      </div>
+      <p id="hisse-bos" class="not" hidden>Hisse listesi henüz boş. Hisseler birlikte seçilecek: en çok 30, her biri bir konu
+        etiketiyle (ör. yarı iletken ve çip). Spekülatif, hacmi şişirilmiş ya da içi boş hisseler listeye girmez.</p>
+    </section>
+
+    <section data-renk="turkuaz">
+      <div class="bolum-baslik">
+        <h2>ABD ETF'leri <span id="etf-sayi" class="takip-sayi"></span></h2>
+      </div>
+      <div class="tablo-kutu" id="etf-kutu" hidden>
+        <table class="abd-tablo">
+          <thead>
+            <tr>
+              <th>ETF</th><th>Konu</th><th class="sag">Fiyat</th><th class="sag">Günlük</th>
+              <th title="TradingView Teknik Derecelendirme, 4 saatlik">TradingView 4s</th>
+              <th title="TradingView Teknik Derecelendirme, günlük">TradingView günlük</th>
+              <th class="sag" title="Üst satır: fiyatın üstündeki en yakın direnç (R). Alt satır: fiyatın altındaki en yakın destek (D). Üstüne gelince 3'er seviye">Direnç / Destek</th>
+              <th class="soluk">Son bar</th>
+            </tr>
+          </thead>
+          <tbody id="etf-liste"></tbody>
+        </table>
+      </div>
+      <p id="etf-bos" class="not" hidden>ETF listesi boş.</p>
+    </section>
+
+    <p class="not">Karar puanı, gösterge oyu, haber, değerleme ve mali tablo bu sekmede yok. Fiyat ve sinyaller mum turlarında
+      (13:05, 17:05, 18:20) güncellenir; New York seansının akşam kısmı ertesi gün görünür. Desteğe gelince Telegram bildirimi
+      gider (Bildirim sayfası).</p>
+    <p id="durum" class="not" hidden></p>
+  </main>
+
+  <footer>
+    Sinyaller TradingView Teknik Derecelendirme yöntemiyle hesaplanır (15 hareketli ortalama + 11 osilatör). Fiyat verisi
+    TradingView'dan, gecikmelidir. Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.
+  </footer>
+
+  <script src="yayin-bilgi.js?v=baacc8ed9e"></script>
+  <script src="yayin.js?v=baacc8ed9e"></script>
+  <script src="ortak.js?v=baacc8ed9e"></script>
+  <script src="abd.js?v=baacc8ed9e"></script>
+</body>
+</html>
