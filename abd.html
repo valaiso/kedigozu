@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABD · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js?v=69b3ed4830"></script>
+  <link rel="stylesheet" href="stil.css?v=69b3ed4830">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+  </header>
+
+  <!-- ABD sekmesi (kullanıcının isteği, 16 Aralık 2026): konu etiketli ABD hisseleri (sınırsız) ve ABD ETF'leri (en çok 20,
+       önce Panel'deydi). Liste ayarlar.yaml'da (abd_hisseler, izleme_listesi), kullanıcıyla birlikte seçilir. Yalnız izleme:
+       Kedi Gözü ve gölge hesaplar (G1–G4) bu sekmedeki hiçbir şeyi alamaz. -->
+  <main class="renkli-tema abd">
+    <p class="abd-giris">Yalnız izleme: <b>Kedi Gözü ve gölge hesaplar (G1–G4) bu sekmedeki hiçbir hisseyi ya da ETF'i almaz.</b>
+      Fiyatlar dolar, endeksler puan. Karta ya da satıra tıklayınca grafik, ƒx Göstergeler, TradingView derecelendirmesi ve
+      destek/direnç açılır.</p>
+
+    <!-- ABD endeksleri (kullanıcının seçimi, 20 Aralık 2026): Panel'deki BIST 100 kartıyla aynı kart (ortak.js → endeksKarti).
+         Liste ayarlar.yaml → abd_endeksler. -->
+    <section data-renk="gok" id="endeks-bolum" hidden>
+      <h2>ABD endeksleri</h2>
+      <div id="endeksler" class="kartlar"></div>
+    </section>
+
+    <section data-renk="camgobegi">
+      <div class="bolum-baslik">
+        <h2>ABD hisseleri <span id="hisse-sayi" class="takip-sayi"></span></h2>
+      </div>
+      <!-- Arama (kullanıcının isteği, 20 Aralık 2026): liste boşken gizli. -->
+      <div class="tablo-arama" id="hisse-arama" hidden>
+        <input id="hisse-ara" class="ara-kutu" type="search" placeholder="ABD hisselerinde ara: kod, ad ya da konu"
+          aria-label="ABD hisselerinde ara" autocomplete="off">
+        <span id="hisse-ara-sonuc" class="soluk kucuk" aria-live="polite"></span>
+      </div>
+      <div id="konu-suzgec" class="konu-suzgec" role="toolbar" aria-label="Konuya göre süz" hidden></div>
+      <div class="tablo-kutu" id="hisse-kutu" hidden>
+        <table class="abd-tablo">
+          <thead>
+            <tr>
+              <th>Hisse</th><th>Konu</th><th class="sag">Fiyat</th><th class="sag">Günlük</th>
+              <th title="TradingView Teknik Derecelendirme, 4 saatlik">TradingView 4s</th>
+              <th title="TradingView Teknik Derecelendirme, günlük">TradingView günlük</th>
+              <th class="sag" title="Üst satır: fiyatın üstündeki en yakın direnç (R). Alt satır: fiyatın altındaki en yakın destek (D). Üstüne gelince 3'er seviye">Direnç / Destek</th>
+              <th class="soluk">Son bar</th>
+            </tr>
+          </thead>
+          <tbody id="hisse-liste"></tbody>
+        </table>
+      </div>
+      <div id="hisse-sayfalama" class="sayfalama" role="group" aria-label="ABD hisseleri sayfaları" hidden></div>
+      <p class="not">Sıra: günlük ve 4 saatlik TradingView sinyali birlikte, iyiden kötüye. Bir sıralama kolaylığıdır, alım önerisi değildir.</p>
+      <p id="hisse-bos" class="not" hidden>Hisse listesi henüz boş. Hisseler birlikte seçilecek, her biri bir konu
+        etiketiyle (ör. yarı iletken ve çip). Spekülatif, hacmi şişirilmiş ya da içi boş hisseler listeye girmez.</p>
+    </section>
+
+    <section data-renk="turkuaz">
+      <div class="bolum-baslik">
+        <h2>ABD ETF'leri <span id="etf-sayi" class="takip-sayi"></span></h2>
+      </div>
+      <div class="tablo-arama" id="etf-arama" hidden>
+        <input id="etf-ara" class="ara-kutu" type="search" placeholder="ETF'lerde ara: kod, ad ya da konu (temettü, altın…)"
+          aria-label="ABD ETF'lerinde ara" autocomplete="off">
+        <span id="etf-ara-sonuc" class="soluk kucuk" aria-live="polite"></span>
+      </div>
+      <div class="tablo-kutu" id="etf-kutu" hidden>
+        <table class="abd-tablo">
+          <thead>
+            <tr>
+              <th>ETF</th><th>Konu</th><th class="sag">Fiyat</th><th class="sag">Günlük</th>
+              <th title="TradingView Teknik Derecelendirme, 4 saatlik">TradingView 4s</th>
+              <th title="TradingView Teknik Derecelendirme, günlük">TradingView günlük</th>
+              <th class="sag" title="Üst satır: fiyatın üstündeki en yakın direnç (R). Alt satır: fiyatın altındaki en yakın destek (D). Üstüne gelince 3'er seviye">Direnç / Destek</th>
+              <th class="soluk">Son bar</th>
+            </tr>
+          </thead>
+          <tbody id="etf-liste"></tbody>
+        </table>
+      </div>
+      <div id="etf-sayfalama" class="sayfalama" role="group" aria-label="ABD ETF'leri sayfaları" hidden></div>
+      <p id="etf-bos" class="not" hidden>ETF listesi boş.</p>
+      <p class="not">Bir ETF'ye tıklayınca neye yatırım yaptığı ve neden listede olduğu sayfasının üstünde yazar.</p>
+      <details class="not kural-kitabi">
+        <summary>ETF'ler neye göre seçildi?</summary>
+        <p>İlk 6'sını (SCHD, VOO, VIG, MGV, QQQ, SPY) sen yazdın. Sonrakiler öneriydi, sen onaylayınca eklendi. Öneriler şu sırayla çıktı:</p>
+        <ol>
+          <li><b>Eleme:</b> kaldıraçlı, ters ve tek hisseli fonlar çıkar. Kalanlar en az 3 yıllık, en az 1 milyar $ büyüklükte olmalı,
+            günde en az 25 milyon $ işlem görmeli ve yıllık gideri %0,50'yi geçmemeli. ABD'deki 5.871 fondan 440'ı bunları geçiyor.</li>
+          <li><b>İşlem hacmi:</b> geçenlere en çok işlem görenden başlanarak bakılır.</li>
+          <li><b>Benzerlik:</b> listedeki bir fonla neredeyse aynı hareket eden fon alınmaz (son 3 yılın günlük hareketine göre).
+            RSP ve DGRO ise özellikle senin seçtiklerine benzedikleri için önerildi.</li>
+        </ol>
+        <p>Geçmiş getiriye bakılmadı. Liste yalnız izlemek içindir, hangi fonun kazandıracağını söylemez.</p>
+      </details>
+    </section>
+
+    <p class="not">Karar puanı, gösterge oyu, haber, değerleme ve mali tablo bu sekmede yok. Biten New York
+      seansının tam fiyatı ve sinyali Salı–Cumartesi sabah 08:00'de gelir. Seans sürerken yapılan 18:30 turunda günün o ana
+      kadarki hâli görünür ve “gün içi” diye işaretlenir. Direncin üstünde ya da desteğin altında kapatanlar ve destekten dönenler 08:00'den sonra tek sessiz Telegram özetinde gelir (Bildirim sayfasından kapatılabilir).</p>
+    <p id="durum" class="not" hidden></p>
+  </main>
+
+  <footer>
+    Sinyaller TradingView Teknik Derecelendirme yöntemiyle hesaplanır (15 hareketli ortalama + 11 osilatör). Fiyat verisi
+    TradingView'dan, gecikmelidir. Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.
+  </footer>
+
+  <script src="yayin-bilgi.js?v=69b3ed4830"></script>
+  <script src="yayin.js?v=69b3ed4830"></script>
+  <script src="ortak.js?v=69b3ed4830"></script>
+  <script src="abd.js?v=69b3ed4830"></script>
+</body>
+</html>

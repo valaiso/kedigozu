@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildirim · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js?v=69b3ed4830"></script>
+  <link rel="stylesheet" href="stil.css?v=69b3ed4830">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+  </header>
+
+  <main class="renkli-tema bildirim-sayfa">
+    <section class="alarm-hero">
+      <div class="alarm-hero-ust">
+        <div>
+          <div class="alarm-ust-etiket"><span class="zil">🔔</span> Fiyat alarmı</div>
+          <h1>Fiyat gelince haber verelim</h1>
+          <p class="soluk">Koşul gerçekleşince Telegram'a <b>1 saat arayla iki ileti</b> gelir: hisse, değdiği fiyat, ±% değişim ve saat.</p>
+        </div>
+        <div class="alarm-sayaclar">
+          <div class="sayac"><b id="sayac-aktif">–</b><span>aktif</span></div>
+          <div class="sayac"><b id="sayac-bugun">–</b><span>bugün tetiklenen</span></div>
+        </div>
+      </div>
+
+      <form id="alarm-form" class="alarm-formu" autocomplete="off">
+        <div class="alan">
+          <label for="alarm-kod">Hisse</label>
+          <input id="alarm-kod" list="alarm-evren" placeholder="ör. THYAO" maxlength="8" required>
+          <datalist id="alarm-evren"></datalist>
+        </div>
+        <div class="alan">
+          <span class="alan-ad">Alarm türü</span>
+          <div class="secmeli" role="radiogroup" aria-label="Alarm türü">
+            <button type="button" role="radio" data-tur="hedef" class="secili" aria-checked="true">Fiyata gelince</button>
+            <button type="button" role="radio" data-tur="bant" aria-checked="false">± % yaklaşınca</button>
+          </div>
+        </div>
+        <div class="alan">
+          <label for="alarm-fiyat">Fiyat</label>
+          <div class="ekli-girdi"><input id="alarm-fiyat" inputmode="decimal" placeholder="320,50" required><span>TL</span></div>
+        </div>
+        <div class="alan alan-yuzde" hidden>
+          <label for="alarm-yuzde">Yakınlık</label>
+          <div class="ekli-girdi"><span>±</span><input id="alarm-yuzde" inputmode="decimal" placeholder="5"><span>%</span></div>
+        </div>
+        <button type="submit" class="ana-dugme">Alarm kur</button>
+      </form>
+      <div id="alarm-onizleme" class="alarm-onizleme" hidden></div>
+      <p id="alarm-mesaj" class="alarm-mesaj" role="status"></p>
+      <p class="not statik-not">Telefonda yalnız liste görünür; alarm kurmak ve silmek bilgisayardaki sitede.</p>
+    </section>
+
+    <section data-renk="mor">
+      <h2>Bildirim ayarları</h2>
+      <p class="soluk mod-giris">Telefona hangi bildirim, ne zaman gelsin? Seçim hemen kaydedilir.</p>
+      <div id="mod-liste" class="mod-liste"><div class="alarm-bos kucuk">Yükleniyor…</div></div>
+      <p id="mod-mesaj" class="alarm-mesaj" role="status" aria-live="polite"></p>
+      <p class="not statik-not">Telefonda yalnız görünür; değiştirmek bilgisayardaki sitede.</p>
+      <p class="not">Kurduğun fiyat alarmları her zaman anında gelir; kapatmak için alarmı sil.</p>
+    </section>
+
+    <section data-renk="turkuaz">
+      <h2>Aktif alarmlar <span id="aktif-sayi" class="takip-sayi"></span></h2>
+      <div id="aktif" class="alarm-izgara"><div class="alarm-bos">Yükleniyor…</div></div>
+      <p id="kontrol-notu" class="not"></p>
+    </section>
+
+    <section data-renk="gok" id="ozet-bolum" hidden>
+      <h2>Son özetler</h2>
+      <div id="ozetler" class="ozet-izgara"></div>
+      <p class="not">Kapanışla ölçülür: seviyeyi kıl payı geçen sayılmaz, günlük tipik oynamanın (ATR) dörtte biri kadar geçmesi gerekir.
+        Aynı seviye için fiyat geri dönmeden ikinci kez yazılmaz. 💼 sanal hesaplardan birinde var.</p>
+    </section>
+
+    <section data-renk="kehribar">
+      <h2>Destek bildirimi <span id="destek-sayi" class="takip-sayi"></span></h2>
+      <div id="destek-durum" class="destek-durum"></div>
+      <div class="tablo-kutu">
+        <table class="destek-tablo">
+          <thead><tr><th>Kod</th><th class="sag">Son fiyat</th><th>Karttaki 3 destek <span class="soluk">(uzaklık)</span></th><th class="sag">Bildirim eşiği</th><th>Ne zaman</th></tr></thead>
+          <tbody id="destek-satirlar"><tr><td colspan="5" class="soluk">Yükleniyor…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="destek-notu" class="not"></p>
+      <h3>Son destek bildirimleri</h3>
+      <div id="destek-son" class="alarm-cizelge"></div>
+    </section>
+
+    <section data-renk="gri">
+      <h2>Tetiklenenler</h2>
+      <div id="tetiklenen" class="alarm-cizelge"></div>
+    </section>
+  </main>
+
+  <footer>Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.</footer>
+
+  <script src="yayin-bilgi.js?v=69b3ed4830"></script>
+  <script src="yayin.js?v=69b3ed4830"></script>
+  <script src="ortak.js?v=69b3ed4830"></script>
+  <script src="bildirim.js?v=69b3ed4830"></script>
+</body>
+</html>

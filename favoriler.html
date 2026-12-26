@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favoriler · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js?v=69b3ed4830"></script>
+  <link rel="stylesheet" href="stil.css?v=69b3ed4830">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+  </header>
+
+  <!-- Favoriler (kullanıcının isteği, 25 Aralık 2026): alt menüde Bildirim'in yerine geldi. Yıldızlanan hisse ve ETF'ler üç
+       bölümde; bölümleri favoriler.js kurar. Liste veritabanında (cekirdek/favori.py), hesapların kararına girmez.
+       Piyasa: Panel'deki endeks kartlarının aynısı, dört endeksle (kullanıcının isteği, 25 Aralık 2026). -->
+  <main class="renkli-tema">
+    <section data-renk="gok" id="piyasa-bolum" hidden>
+      <h2>Piyasa</h2>
+      <div id="endeksler" class="kartlar b-dort-endeks"></div>
+    </section>
+    <p id="durum" class="not" hidden></p>
+    <p class="not statik-not">Telefonda yalnız liste görünür; yıldız eklemek ve kaldırmak bilgisayardaki sitede.</p>
+    <div id="favori-bolumler"></div>
+  </main>
+
+  <footer>
+    Favoriler yalnız senin kısayol listendir; sanal hesapların alım satımını etkilemez. Sinyaller TradingView Teknik Derecelendirme
+    yöntemiyle hesaplanır. Fiyatlar gecikmelidir. Yalnızca kişisel kullanım içindir; yatırım tavsiyesi değildir.
+  </footer>
+
+  <script src="yayin-bilgi.js?v=69b3ed4830"></script>
+  <script src="yayin.js?v=69b3ed4830"></script>
+  <script src="ortak.js?v=69b3ed4830"></script>
+  <script src="favoriler.js?v=69b3ed4830"></script>
+</body>
+</html>

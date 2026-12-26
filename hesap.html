@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesap · Kedi Gözü</title>
+  <link rel="icon" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="tema.js?v=69b3ed4830"></script>
+  <link rel="stylesheet" href="stil.css?v=69b3ed4830">
+</head>
+<body>
+  <header class="ust">
+    <a href="hesap.html" class="logo"><img src="logo-64.png" alt="" class="logo-resim">Kedi <span>Gözü</span></a>
+  </header>
+
+  <main class="renkli-tema hesap-renkli">
+    <section data-renk="yesil">
+      <div id="ozet"><p class="soluk">Yükleniyor…</p></div>
+    </section>
+
+    <section data-renk="yesil" id="karne-bolum" hidden>
+      <div class="bolum-baslik"><h2>Ay ay: Kedi Gözü, gölge hesaplar ve fon</h2></div>
+      <div id="canli-karne"></div>
+    </section>
+
+    <!-- "Hesap değeri: ZBJ fonu ve BIST 100 Getiri ile kıyas" bölümü kalktı, grafiği ilk ekrana taşındı (kullanıcının isteği, 25 Aralık 2026) -->
+    <section data-renk="gok" id="emir-bolum" hidden>
+      <div class="bolum-baslik"><h2>Sıradaki emirler</h2></div>
+      <div id="bekleyen"></div>
+    </section>
+
+    <section data-renk="mor" id="golge-bolum" hidden>
+      <div class="bolum-baslik"><h2>Gölge hesaplar: ek kurallar canlıda işe yarıyor mu?</h2></div>
+      <div id="golgeler"></div>
+    </section>
+
+    <section data-renk="mor" id="golge-fark-bolum" hidden>
+      <details class="acilir-bolum" data-masaustu-acik>
+        <summary><h2>Hesaplar nasıl çalışır ve sınama sonuçları</h2></summary>
+        <div id="golge-farklar"></div>
+      </details>
+    </section>
+    <section data-renk="altin">
+      <div class="bolum-baslik"><h2>Faiz, altın ve piyasa durumu</h2></div>
+      <div id="piyasa-durumu"></div>
+    </section>
+
+
+    <section data-renk="gri">
+      <details class="acilir-bolum">
+        <summary><h2>Kurallar</h2></summary>
+        <div id="kurallar"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>Kedi Gözü · kişisel analiz aracı · yatırım tavsiyesi değildir.</footer>
+  <script src="vendor/lightweight-charts.standalone.production.js?v=69b3ed4830"></script>
+  <script src="yayin-bilgi.js?v=69b3ed4830"></script>
+  <script src="yayin.js?v=69b3ed4830"></script>
+  <script src="ortak.js?v=69b3ed4830"></script>
+  <script src="hesap.js?v=69b3ed4830"></script>
+</body>
+</html>

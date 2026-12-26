@@ -1,0 +1,21 @@
+/* Finbosoft skoru sayfası. Renkler yalnız stil.css değişkenlerinden gelir (iki temada da çalışır). */
+.finbo-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.finbo-alt button {
+  font: inherit; color: var(--yazi); background: var(--panel-2); border: 1px solid var(--cizgi); border-radius: 10px; padding: 9px 16px; cursor: pointer;
+}
+.finbo-alt button.birincil { background: var(--vurgu); border-color: var(--vurgu); color: var(--vurgu-yazi, var(--zemin)); font-weight: 650; }
+.finbo-alt button:disabled { opacity: .45; cursor: default; }
+.finbo-hukum { font-size: 18px; font-weight: 650; margin: 0 0 6px; }
+.finbo-olcu { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+.finbo-olcu > div { border: 1px solid var(--cizgi); border-radius: 12px; padding: 10px 12px; }
+.finbo-olcu span { display: block; color: var(--soluk); font-size: 12px; }
+.finbo-olcu b { font-size: 20px; }
+#finbo-liste td.sag, #finbo-liste th.sag { text-align: right; font-variant-numeric: tabular-nums; }
+#finbo-liste tr.grup td { color: var(--soluk); font-size: 12px; background: var(--panel-2); }
+.finbo-okuma-alt { margin-top: 12px; }
+.finbo-okuma-alt:has(> [hidden]:first-child + [hidden]) { display: none; }
+.statik .finbo-okuma-alt { display: none; }                /* telefon kopyası salt okunurdur */
+@media (max-width: 560px) {
+  #finbo-liste .dar-gizle { display: none; }
+  #finbo-liste table.sik td, #finbo-liste table.sik th { padding: 6px 5px; }
+}
